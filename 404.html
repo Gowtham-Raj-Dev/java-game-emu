@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page not found – JavaPlay</title>
+<title>404 — Page not found – JavaPlay</title>
 <meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="3; url=/">
 <meta name="theme-color" content="#101217">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -12,22 +13,35 @@
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101217; color: #e8eaf0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 16px; box-sizing: border-box; }
   main { max-width: 520px; text-align: center; }
+  .code { font-size: 64px; font-weight: 800; line-height: 1; color: #ffcc33; margin: 0 0 8px; }
   h1 { font-size: 28px; margin: 0 0 8px; }
-  p { color: #a7adbb; margin: 0 0 20px; }
+  p { color: #a7adbb; margin: 0 0 14px; }
+  .cd { font-size: 13px; color: #8c93a3; margin-bottom: 20px; }
   nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  a { color: #101217; background: #ffcc33; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+  a { color: #101217; background: #ffcc33; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; }
   a.alt { background: #1d2029; color: #e8eaf0; }
 </style>
 </head>
 <body>
 <main>
+  <div class="code">404</div>
   <h1>Page not found</h1>
-  <p>This page doesn't exist on JavaPlay. Play free Java (J2ME) games in your browser from the links below.</p>
+  <p>This page doesn't exist on JavaPlay. Play free Java (J2ME) games in your browser.</p>
+  <p class="cd" id="cd" aria-live="polite">Redirecting to homepage in 3s…</p>
   <nav>
-    <a href="/">JavaPlay home</a>
+    <a href="/">JavaPlay Home</a>
     <a class="alt" href="/games">Free Java Games</a>
-    <a class="alt" href="/contact">Contact</a>
   </nav>
 </main>
+<script>
+  (function () {
+    var s = 3, el = document.getElementById('cd');
+    var t = setInterval(function () {
+      s = Math.max(0, s - 1);
+      if (el) el.textContent = 'Redirecting to homepage in ' + s + 's…';
+      if (s <= 0) { clearInterval(t); location.replace('/'); }
+    }, 1000);
+  })();
+</script>
 </body>
 </html>

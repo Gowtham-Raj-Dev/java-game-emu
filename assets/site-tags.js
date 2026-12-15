@@ -5,7 +5,7 @@
  * because AdSense isn't allowed in app WebViews.
  */
 (function () {
-  var ADSENSE_CLIENT = "ca-pub-1282068947061740";
+  var ADSENSE_CLIENT = ""; // off: no ads on the games sites (2026-12-15); was "ca-pub-1282068947061740"
   var GA_MEASUREMENT_ID = "G-KRG7S0FNL9";
 
   if (location.hostname !== "javaplay.codelove.in" || window.parent !== window) return;
