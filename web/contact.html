@@ -136,10 +136,9 @@ a { color: var(--key); }
   <p class="eyebrow">Contact</p>
   <h1>Contact us</h1>
 <p>A game that won't start, a control that feels wrong, an idea for the app, or a question about a license? We read every message.</p>
-<h2>Email</h2>
-<p><a href="mailto:support@codelove.in">support@codelove.in</a> — please mention JavaPlay. For a game problem, include the game's name, your device and browser (or the app version), and what happens.</p>
+<div id="contactForm"><p><a href="mailto:support@codelove.in">support@codelove.in</a></p></div>
 <h2>Copyright and takedown requests</h2>
-<p>We host only games published under free or open licenses. If you believe a file on JavaPlay uses your work without permission, email us with the game's name, the page link and proof of ownership, and we will review it and remove it quickly if needed.</p>
+<p>We host only games published under free or open licenses. If you believe a file on JavaPlay uses your work without permission, write to us with the game's name, the page link and proof of ownership, and we will review it and remove it quickly if needed.</p>
 <h2>Privacy questions</h2>
 <p>The <a href="privacy">Privacy Policy</a> explains what JavaPlay stores — in short, your games and saves stay on your own device.</p>
 <p>We usually reply within 1–2 days. JavaPlay is part of <a href="https://codelove.in" target="_blank" rel="noopener">CodeLove</a>.</p>
@@ -218,5 +217,15 @@ a { color: var(--key); }
   </div>
 </footer>
 <script src="assets/heart.js" defer></script>
+<script src="assets/contact-form.js"></script>
+<script>
+CL_CONTACT.mount(document.getElementById('contactForm'), {
+  site: 'javaplay.codelove.in',
+  email: 'support@codelove.in',
+  accent: '#ff8a1f',
+  accentInk: '#1a1206',
+  bugHint: "The game's name, your device and browser (or the app version), and what happens."
+});
+</script>
 </body>
 </html>
